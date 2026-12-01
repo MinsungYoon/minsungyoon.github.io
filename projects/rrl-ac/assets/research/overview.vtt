@@ -1,0 +1,169 @@
+WEBVTT
+
+1
+00:00:00.350 --> 00:00:05.450
+RRL-AC improves pretrained vision-language-action policies
+
+2
+00:00:05.450 --> 00:00:09.674
+with lightweight residual corrections to their action chunks.
+
+3
+00:00:10.850 --> 00:00:16.010
+Two challenges arise: reliable learning in high-dimensional action spaces,
+
+4
+00:00:16.010 --> 00:00:20.366
+and efficient adaptation under practical time constraints.
+
+5
+00:00:23.300 --> 00:00:29.800
+For bimanual robots with dexterous hands, action chunks can span hundreds of dimensions.
+
+6
+00:00:29.800 --> 00:00:34.020
+Limited experience can leave Q-value estimates unreliable,
+
+7
+00:00:34.020 --> 00:00:37.041
+leading to unstable policy updates.
+
+8
+00:00:38.400 --> 00:00:42.660
+We keep the base VLA frozen and train a lightweight residual network
+
+9
+00:00:42.660 --> 00:00:47.671
+to refine its action chunks, guided by learned Q-values.
+
+10
+00:00:49.400 --> 00:00:53.820
+In-sample bootstrapping uses state-value targets.
+
+11
+00:00:53.820 --> 00:00:59.200
+Conservative critic regularization suppresses optimistic Q-values for policy actions,
+
+12
+00:00:59.200 --> 00:01:03.301
+while preserving value learning from recorded experience.
+
+13
+00:01:04.800 --> 00:01:09.280
+Randomized priors help maintain diversity across critics.
+
+14
+00:01:09.280 --> 00:01:14.649
+The actor then balances high estimated value against critic disagreement.
+
+15
+00:01:15.800 --> 00:01:20.860
+Adaptive residual anchoring limits average deviation from the base policy.
+
+16
+00:01:20.860 --> 00:01:25.489
+The penalty strengthens above the budget and relaxes below it.
+
+17
+00:01:27.250 --> 00:01:31.181
+Next, we address the efficiency of online learning.
+
+18
+00:01:32.850 --> 00:01:37.190
+Collection, data preparation, and learning run concurrently.
+
+19
+00:01:37.190 --> 00:01:40.990
+The drainer precomputes frozen VLA outputs.
+
+20
+00:01:40.990 --> 00:01:46.211
+Replay caches them for reuse, and only residual weights are synchronized.
+
+21
+00:01:48.300 --> 00:01:52.260
+Here, compact pooled caching delivers about eighty-seven times
+
+22
+00:01:52.260 --> 00:01:54.880
+the learner throughput of raw images.
+
+23
+00:01:54.880 --> 00:02:00.400
+Prefetch boosts it further; residual-only weights cut synchronization overhead.
+
+24
+00:02:01.850 --> 00:02:07.370
+Asynchronous collectors provide more experience within the same three-hour budget.
+
+25
+00:02:07.370 --> 00:02:11.591
+Training rollout success improves as learning progresses.
+
+26
+00:02:13.850 --> 00:02:19.190
+With eight asynchronous collectors, final success reaches eighty-five percent,
+
+27
+00:02:19.190 --> 00:02:23.249
+compared with sixty-five percent using synchronous collection.
+
+28
+00:02:24.400 --> 00:02:28.780
+We evaluate our method on six dexterous manipulation tasks,
+
+29
+00:02:28.780 --> 00:02:34.131
+spanning single-arm and bimanual control with high-dimensional action chunks.
+
+30
+00:02:36.500 --> 00:02:42.197
+We compare against four adaptation methods under matched three-hour learning budgets.
+
+31
+00:02:44.000 --> 00:02:48.340
+Our method improves upon the pretrained base policy across all six tasks,
+
+32
+00:02:48.340 --> 00:02:53.709
+with the highest observed success rate among the compared methods.
+
+33
+00:02:55.850 --> 00:03:02.370
+Execution horizon changes both chunk size and the interval between policy decisions.
+
+34
+00:03:02.370 --> 00:03:08.067
+Our method improves upon the corresponding base policy at every tested horizon.
+
+35
+00:03:10.600 --> 00:03:16.480
+We further validate the method on a physical bimanual robot with dexterous hands.
+
+36
+00:03:16.480 --> 00:03:20.726
+This continuous demonstration runs at normal speed.
+
+37
+00:03:27.500 --> 00:03:32.581
+After inserting the strainer, the robot aligns and fully seats the lid.
+
+38
+00:03:37.000 --> 00:03:41.144
+It then lifts the assembled kettle and pours into the glass.
+
+39
+00:03:58.500 --> 00:04:03.540
+Assembly success rises from ten out of thirty trials to twenty-four out of thirty,
+
+40
+00:04:03.540 --> 00:04:07.026
+or about thirty-three to eighty percent.
+
+41
+00:04:10.450 --> 00:04:16.350
+RRL-AC combines regularized policy updates with efficient learning infrastructure
+
+42
+00:04:16.350 --> 00:04:22.762
+to improve high-dimensional VLA policies under practical time constraints.
