@@ -2,7 +2,6 @@
 (() => {
   const root = document.documentElement;
   const themeButton = document.getElementById('theme-toggle');
-  const systemTheme = matchMedia('(prefers-color-scheme: dark)');
   let chosen;
   try { chosen = localStorage.getItem('rrlac-theme'); } catch {}
   if (!['light', 'dark'].includes(chosen)) chosen = null;
@@ -12,10 +11,7 @@
     themeButton.setAttribute('aria-pressed', String(theme === 'dark'));
     themeButton.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`);
   };
-  applyTheme(chosen || (systemTheme.matches ? 'dark' : 'light'));
-  systemTheme.addEventListener('change', event => {
-    if (!chosen) applyTheme(event.matches ? 'dark' : 'light');
-  });
+  applyTheme(chosen || 'dark');
   themeButton.addEventListener('click', () => {
     chosen = root.dataset.theme === 'dark' ? 'light' : 'dark';
     applyTheme(chosen);
