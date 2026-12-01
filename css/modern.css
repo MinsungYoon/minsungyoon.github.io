@@ -482,7 +482,7 @@ section {
 
 #pub-rrlac .pub-links { flex-wrap: wrap; }
 #pub-rrlac .pub-link { font-size: 0.875rem; }
-#pub-rrlac .keyword-badge { font-size: 0.875rem; text-transform: none; }
+#pub-rrlac .keyword-badge { text-transform: none; }
 #pub-rrlac .pub-image-container {
   aspect-ratio: 8 / 5;
   align-self: center;
