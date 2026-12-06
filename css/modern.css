@@ -260,7 +260,9 @@ header {
 .social-links {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 16px;
+  max-width: 600px;
   margin-top: 24px;
 }
 
@@ -813,8 +815,8 @@ footer {
   }
 
   .social-links {
-    justify-content: center;
-    flex-wrap: wrap;
+    margin-left: auto;
+    margin-right: auto;
   }
 
   /* Education Section */
