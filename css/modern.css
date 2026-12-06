@@ -195,6 +195,17 @@ header {
   max-width: 300px;
 }
 
+.hero-email {
+  color: var(--text-light);
+  font-size: 0.9rem;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.hero-email:hover {
+  color: var(--primary-color);
+}
+
 .affiliation-logo-link {
   display: inline-flex;
   line-height: 0;
@@ -247,8 +258,23 @@ header {
 
 .social-links {
   display: flex;
+  flex-wrap: wrap;
   gap: 16px;
   margin-top: 24px;
+}
+
+.social-links-pair {
+  display: inline-flex;
+  gap: inherit;
+}
+
+.social-icon-x {
+  width: 1em;
+  height: 1em;
+  flex-shrink: 0;
+  background-color: currentColor;
+  -webkit-mask: url('../resources/icons/x.svg') center / contain no-repeat;
+  mask: url('../resources/icons/x.svg') center / contain no-repeat;
 }
 
 .social-btn {
