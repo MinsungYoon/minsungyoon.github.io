@@ -781,29 +781,37 @@ footer {
     font-size: 0.85rem;
   }
 
+  .navbar .theme-toggle-btn {
+    margin: 4px 0 0;
+  }
+
   /* Hero Section */
   .hero {
-    padding: 30px 0;
+    margin-top: 0;
+    padding: 16px 0 30px;
   }
 
   .hero .container {
     flex-direction: column-reverse;
-    gap: 32px;
+    gap: 24px;
   }
 
   .hero-image-container {
-    width: 200px;
-    height: 200px;
+    width: clamp(128px, 60vh - 160px, 200px);
+    height: auto;
+    aspect-ratio: 1;
     margin: 0 auto;
   }
 
   .hero-title {
-    font-size: 1.75rem;
+    font-size: clamp(1.375rem, 7.5vw, 1.75rem);
+    text-align: center;
     margin-bottom: 12px;
   }
 
   .hero-subtitle {
     font-size: 1.1rem;
+    text-align: center;
     margin-bottom: 16px;
   }
 
@@ -891,16 +899,6 @@ footer {
 
   .edu-degree {
     font-size: 1rem;
-  }
-
-  /* Theme Toggle Mobile */
-  .theme-toggle-btn {
-    margin-left: 0;
-    margin-right: 0;
-    margin-top: 4px;
-    font-size: 0.8rem;
-    padding: 6px 12px;
-    align-self: center;
   }
 
   .subsection-title {
